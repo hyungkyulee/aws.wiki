@@ -55,7 +55,76 @@ Use this to quickly upload and overwrite your AWS Lambda code on AWS, allowing y
 serverless deploy function -f hello
 ```
 
-Invoke the Function on AWS:
+Successful message example
+```
+(albert) ~/_dev/_app/chatbot/navienserbot-dev $ sls deploy -v
+Serverless: Packaging service...
+Serverless: Excluding development dependencies...
+Serverless: Creating Stack...
+Serverless: Checking Stack create progress...
+CloudFormation - CREATE_IN_PROGRESS - AWS::CloudFormation::Stack - lex-book-a-service-validation-dev
+CloudFormation - CREATE_IN_PROGRESS - AWS::S3::Bucket - ServerlessDeploymentBucket
+CloudFormation - CREATE_IN_PROGRESS - AWS::S3::Bucket - ServerlessDeploymentBucket
+CloudFormation - CREATE_COMPLETE - AWS::S3::Bucket - ServerlessDeploymentBucket
+CloudFormation - CREATE_IN_PROGRESS - AWS::S3::BucketPolicy - ServerlessDeploymentBucketPolicy
+CloudFormation - CREATE_IN_PROGRESS - AWS::S3::BucketPolicy - ServerlessDeploymentBucketPolicy
+CloudFormation - CREATE_COMPLETE - AWS::S3::BucketPolicy - ServerlessDeploymentBucketPolicy
+CloudFormation - CREATE_COMPLETE - AWS::CloudFormation::Stack - lex-book-a-service-validation-dev
+Serverless: Stack create finished...
+Serverless: Uploading CloudFormation file to S3...
+Serverless: Uploading artifacts...
+Serverless: Uploading service lex-book-a-service-validation.zip file to S3 (108.87 KB)...
+Serverless: Validating template...
+Serverless: Updating Stack...
+Serverless: Checking Stack update progress...
+CloudFormation - CREATE_COMPLETE - AWS::CloudFormation::Stack - lex-book-a-service-validation-dev
+CloudFormation - UPDATE_IN_PROGRESS - AWS::CloudFormation::Stack - lex-book-a-service-validation-dev
+CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - IamRoleLambdaExecution
+CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - IntentsLogGroup
+CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::LogGroup - IntentsLogGroup
+CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - IamRoleLambdaExecution
+CloudFormation - CREATE_COMPLETE - AWS::Logs::LogGroup - IntentsLogGroup
+CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::SubscriptionFilter - CloudWatchLogsSubscriptionFilterIntentsLogGroup
+CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - EnterpriseLogAccessIamRole
+CloudFormation - CREATE_IN_PROGRESS - AWS::Logs::SubscriptionFilter - CloudWatchLogsSubscriptionFilterIntentsLogGroup
+CloudFormation - CREATE_COMPLETE - AWS::Logs::SubscriptionFilter - CloudWatchLogsSubscriptionFilterIntentsLogGroup
+CloudFormation - CREATE_IN_PROGRESS - AWS::IAM::Role - EnterpriseLogAccessIamRole
+CloudFormation - CREATE_COMPLETE - AWS::IAM::Role - IamRoleLambdaExecution
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - IntentsLambdaFunction
+CloudFormation - CREATE_COMPLETE - AWS::IAM::Role - EnterpriseLogAccessIamRole
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Function - IntentsLambdaFunction
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Function - IntentsLambdaFunction
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - IntentsLambdaVersionBqI7T08NJhS31YeifmCD5IXUVh6ngkiq9qTXx5tAo
+CloudFormation - CREATE_IN_PROGRESS - AWS::Lambda::Version - IntentsLambdaVersionBqI7T08NJhS31YeifmCD5IXUVh6ngkiq9qTXx5tAo
+CloudFormation - CREATE_COMPLETE - AWS::Lambda::Version - IntentsLambdaVersionBqI7T08NJhS31YeifmCD5IXUVh6ngkiq9qTXx5tAo
+CloudFormation - UPDATE_COMPLETE_CLEANUP_IN_PROGRESS - AWS::CloudFormation::Stack - lex-book-a-service-validation-dev
+CloudFormation - UPDATE_COMPLETE - AWS::CloudFormation::Stack - lex-book-a-service-validation-dev
+Serverless: Stack update finished...
+Service Information
+service: lex-book-a-service-validation
+stage: dev
+region: eu-west-1
+stack: lex-book-a-service-validation-dev
+resources: 8
+api keys:
+  None
+endpoints:
+  None
+functions:
+  intents: lex-book-a-service-validation-dev-intents
+layers:
+  None
+
+Stack Outputs
+IntentsLambdaFunctionQualifiedArn: arn:aws:lambda:eu-west-1:844126945093:function:lex-book-a-service-validation-dev-intents:1
+EnterpriseLogAccessIamRole: arn:aws:iam::844126945093:role/lex-book-a-service-valida-EnterpriseLogAccessIamRo-16F0Z8H8GDQRU
+ServerlessDeploymentBucketName: lex-book-a-service-valid-serverlessdeploymentbuck-k2p32a0iel50
+
+Serverless: Publishing service to the Serverless Dashboard...
+Serverless: Successfully published your service to the Serverless Dashboard: https://dashboard.serverless.com/tenants/hyungkyu/applications/lex-book-a-service-validation-app/services/lex-book-a-service-validation/stage/dev/region/eu-west-1
+```
+
+### Invoke Invoke the Function on AWS
 Invokes an AWS Lambda Function on AWS and returns logs.
 ```
 serverless invoke -f hello -l
