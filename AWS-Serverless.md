@@ -8,6 +8,26 @@ Install the serverless CLI:
 npm install -g serverless
 ```
 
+### AWS IAM policy
+IAM -> Add user -> Username: 'Serverless, 'Programmatic Way' -> Select th
+```
+User : Serverless
+Access key ID : ***
+Secret access key : ***
+```
+
+enable AWS to access from Serverless
+```
+$ serverless config credentials --provider aws --key {액세스 키 ID} --secret {비밀 액세스 키}
+```
+if there is an error to config aws credential seeing the below message, please put the -o option at the end of the above command line.
+```
+Serverless: Setting up AWS...
+Serverless: Failed! ~/.aws/credentials already has a "default" profile. Use the overwrite flag ("-o" or "--overwrite") to force the update
+
+$ serverless config credentials --provider aws --key {액세스 키 ID} --secret {비밀 액세스 키} -o
+```
+
 Upgrade:
 ```
 npm update -g serverless
