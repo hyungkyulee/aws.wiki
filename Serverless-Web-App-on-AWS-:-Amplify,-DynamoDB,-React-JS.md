@@ -9,6 +9,9 @@
 # Sample WebApp and Credit
 # How it works
 # Storing data in DynamoDB
+Open the Services menu and choose DynamoDB:
+Check the region (e.g. Ireland)
+Create Table
 # Creating lambda functions
 # Setting up API Gateway
 # Cross Origin Resource Sharing (CORS)
